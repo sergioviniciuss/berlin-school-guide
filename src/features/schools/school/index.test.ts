@@ -18,6 +18,18 @@ import {
 } from "./fixtures";
 
 describe("schoolSchema", () => {
+  it.each(["javascript:alert(1)", "data:text/html,<p>x</p>"])(
+    "rejects the non-web website URL %s",
+    (value) => {
+      const result = schoolSchema.safeParse({
+        ...validDetailedPublicSchool,
+        website: { ...validDetailedPublicSchool.website, value },
+      });
+
+      expect(result.success).toBe(false);
+    },
+  );
+
   it("accepts a valid directory-only school", () => {
     expect(schoolSchema.parse(validDirectoryOnlySchool)).toEqual(
       validDirectoryOnlySchool,

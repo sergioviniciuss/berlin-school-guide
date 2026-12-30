@@ -4,11 +4,12 @@ import {
   reliabilityLevelSchema,
   sourceTypeSchema,
 } from "@/features/evidence/sourceTypes";
+import { webUrlSchema } from "@/features/evidence/webUrl";
 
 export const sourceSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
-  url: z.string().url(),
+  url: webUrlSchema,
   type: sourceTypeSchema,
   reliability: reliabilityLevelSchema,
   publisher: z.string().min(1),
