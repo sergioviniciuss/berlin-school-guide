@@ -16,4 +16,13 @@ describe("sourceSchema", () => {
       }),
     ).toThrow();
   });
+
+  it.each(["javascript:alert(1)", "data:text/html,<p>x</p>", "ftp://a.de/x"])(
+    "rejects the non-web URL %s",
+    (url) => {
+      expect(
+        sourceSchema.safeParse({ ...officialDirectorySource, url }).success,
+      ).toBe(false);
+    },
+  );
 });

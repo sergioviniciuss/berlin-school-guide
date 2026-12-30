@@ -7,6 +7,7 @@ import {
 import { sourceSchema } from "@/features/evidence/source";
 import { validateFieldCitations } from "@/features/evidence/validateFieldCitations";
 import { validateTagEvidence } from "@/features/evidence/validateTagEvidence";
+import { webUrlSchema } from "@/features/evidence/webUrl";
 import { researchMetadataSchema } from "@/features/schools/researchMetadata";
 import {
   inspectionAvailabilitySchema,
@@ -29,7 +30,7 @@ export const schoolSchema = z
     slug: slugSchema,
     name: createFieldValueSchema(z.string().min(1)),
     schoolNumber: createFieldValueSchema(z.string().min(1)),
-    website: createFieldValueSchema(z.string().url()),
+    website: createFieldValueSchema(webUrlSchema),
     classification: createFieldValueSchema(schoolClassificationSchema),
     level: createFieldValueSchema(schoolLevelSchema),
     primarySectionDescription: createFieldValueSchema(
